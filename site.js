@@ -35,7 +35,7 @@
   var byLayer = {};
   links.forEach(function (a) {
     var layer = a.getAttribute("data-layer");
-    if (!layer || layer === "request" || byLayer[layer]) return;
+    if (!layer || byLayer[layer]) return;
     byLayer[layer] = a;
   });
   var lamp = null;
@@ -71,33 +71,43 @@
     if (a) a.classList.add("active");
     placeLamp(a);
   }
-  var inView = [];
-  function pickLayer() {
-    var mid = window.innerHeight * 0.42;
-    var hold = [];
-    inView.forEach(function (el) {
-      var r = el.getBoundingClientRect();
-      if (r.top <= mid && r.bottom >= mid) hold.push(el);
-    });
-    if (!hold.length) return null;
-    hold.sort(function (a, b) {
-      return a.getBoundingClientRect().height - b.getBoundingClientRect().height;
-    });
-    return byLayer[hold[0].id] || null;
+  var layers = ["shelf", "fire", "glass", "house", "book", "grove", "hire", "worlds", "sponsor", "install", "faq", "law"];
+  var spyQueued = false;
+  function spy() {
+    spyQueued = false;
+    var line = 120;
+    var current = "top";
+    if (window.scrollY > 32) {
+      layers.forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= line) current = id;
+      });
+    }
+    setActive(byLayer[current] || null);
   }
-  var nav = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      var i = inView.indexOf(e.target);
-      if (e.isIntersecting && i < 0) inView.push(e.target);
-      else if (!e.isIntersecting && i >= 0) inView.splice(i, 1);
-    });
-    setActive(pickLayer());
-  }, { rootMargin: "-30% 0px -40% 0px" });
-  document.querySelectorAll("main .chapter, #book, #top").forEach(function (s) { nav.observe(s); });
-  window.addEventListener("resize", function () {
-    var on = document.querySelector(".index a.active");
-    placeLamp(on);
-  });
+  function queueSpy() {
+    if (spyQueued) return;
+    spyQueued = true;
+    requestAnimationFrame(spy);
+  }
+  window.addEventListener("scroll", queueSpy, { passive: true });
+  window.addEventListener("resize", queueSpy);
+  queueSpy();
+  if (document.querySelector("header.grove-open") && !reduceMotion) {
+    document.documentElement.classList.add("grove-play");
+    var gate = document.createElement("div");
+    gate.className = "opening";
+    gate.setAttribute("aria-hidden", "true");
+    gate.innerHTML = '<pre class="sigil opening-mark"><span>\\  |  /</span><span> \\| |/ </span><span>---+---</span><span> / | \\ </span><span>/  |  \\</span></pre>';
+    document.body.appendChild(gate);
+    window.setTimeout(function () {
+      gate.classList.add("opening-leave");
+      document.documentElement.classList.add("grove-done");
+    }, 5200);
+    window.setTimeout(function () {
+      if (gate.parentNode) gate.parentNode.removeChild(gate);
+    }, 6100);
+  }
   // Up button: appears once the splash scrolls away.
   var up = document.getElementById("up");
   if (up) {
