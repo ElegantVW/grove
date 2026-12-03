@@ -73,17 +73,20 @@
   }
   var layers = ["top", "shelf", "fire", "glass", "house", "book", "grove", "hire", "worlds", "sponsor", "install", "faq", "law"];
   var spyQueued = false;
+  // The mark is the last indexed block whose top has crossed the line.
+  // Book is a short card inside the tall house chapter; waiting for the
+  // line to sit inside that card meant the pill almost never came on.
   function spy() {
     spyQueued = false;
     var y = window.innerHeight * 0.34;
     var best = null;
-    var bestH = Infinity;
+    var bestTop = -Infinity;
     layers.forEach(function (id) {
       var el = document.getElementById(id);
-      if (!el) return;
-      var r = el.getBoundingClientRect();
-      if (r.top <= y && r.bottom >= y && r.height < bestH && byLayer[id]) {
-        bestH = r.height;
+      if (!el || !byLayer[id]) return;
+      var top = el.getBoundingClientRect().top;
+      if (top <= y && top > bestTop) {
+        bestTop = top;
         best = id;
       }
     });
@@ -99,7 +102,10 @@
   queueSpy();
   if (document.querySelector("header.grove-open") && !reduceMotion) tearOpen();
 
+  // Three beats: the pink screen opens, the shelf turns once, the grove mark opens.
   function tearOpen() {
+    var header = document.querySelector("header.grove-open");
+    if (header) header.classList.add("grove-play");
     var tiles = document.querySelectorAll("#shelf .tile");
     var list = [];
     for (var i = 0; i < tiles.length; i++) {
@@ -117,38 +123,77 @@
     ring.setAttribute("aria-hidden", "true");
     var wheel = document.createElement("div");
     wheel.className = "ouro-wheel";
-    var count = list.length || 1;
+    var stroke = document.createElement("div");
+    stroke.className = "ouro-stroke";
+    wheel.appendChild(stroke);
+    var seats = [];
     for (var k = 0; k < list.length; k++) {
-      var ang = (k / count) * 360;
       var seat = document.createElement("div");
-      seat.className = "ouro-seat";
-      seat.style.transform = "rotate(" + ang + "deg) translateY(-32vh)";
-      var face = document.createElement("div");
-      face.style.transform = "rotate(" + (-ang) + "deg)";
-      var mark = list[k].sig.cloneNode(true);
+      seat.className = "ouro-seat" + (k === 0 ? " is-head" : "");
       var color = list[k].tile.style.getPropertyValue("--app");
-      if (color) mark.style.color = color;
-      face.appendChild(mark);
+      if (color) seat.style.setProperty("--app", color.trim());
+      var face = document.createElement("div");
+      face.className = "ouro-face";
+      face.appendChild(list[k].sig.cloneNode(true));
       seat.appendChild(face);
       wheel.appendChild(seat);
+      seats.push(seat);
     }
     ring.appendChild(wheel);
     document.body.appendChild(ring);
-    requestAnimationFrame(function () { wheel.classList.add("ouro-spin"); });
-    window.setTimeout(function () {
-      openDoor();
-      if (ring.parentNode) ring.parentNode.removeChild(ring);
-    }, 1800);
-  }
-  function openDoor() {
+
+    var radius = Math.round(Math.min(window.innerWidth, window.innerHeight) * 0.34);
+    var px = radius < 190 ? 11 : radius < 280 ? 14 : 16;
+    for (var s = 0; s < seats.length; s++) {
+      var node = seats[s].querySelector(".sigil");
+      if (node) node.style.fontSize = (s === 0 ? px + 6 : px) + "px";
+    }
+    stroke.style.width = (radius * 2) + "px";
+    stroke.style.height = (radius * 2) + "px";
+    stroke.style.marginLeft = (-radius) + "px";
+    stroke.style.marginTop = (-radius) + "px";
+
+    function place() {
+      var cx = window.innerWidth / 2;
+      var cy = window.innerHeight / 2;
+      var n = seats.length;
+      var edge = 0.42;
+      var sweep = Math.PI * 2 - edge * 2;
+      for (var i = 0; i < n; i++) {
+        var ang = i === 0 ? 0 : edge + ((i - 1) / Math.max(1, n - 1)) * sweep;
+        var el = seats[i];
+        var x = Math.sin(ang) * radius;
+        var y = -Math.cos(ang) * radius;
+        el.style.left = (cx + x - el.offsetWidth / 2) + "px";
+        el.style.top = (cy + y - el.offsetHeight / 2) + "px";
+      }
+    }
+    place();
+
     var gate = document.createElement("div");
     gate.id = "grove-gate";
     gate.setAttribute("aria-hidden", "true");
-    gate.innerHTML = '<div class="gate-half gate-top"></div><div class="gate-cut"></div><div class="gate-half gate-bottom"></div>';
+    gate.innerHTML = '<div class="gate-half gate-top"></div><div class="gate-half gate-bottom"></div>';
     document.body.appendChild(gate);
+
+    var openAt = 560;
+    var spinMs = 1700;
     window.setTimeout(function () {
       if (gate.parentNode) gate.parentNode.removeChild(gate);
-    }, 700);
+      wheel.classList.add("ouro-spin");
+    }, openAt);
+    window.setTimeout(function () {
+      ring.classList.add("ouro-out");
+      if (header) header.classList.add("shown");
+      window.setTimeout(function () {
+        if (ring.parentNode) ring.parentNode.removeChild(ring);
+      }, 520);
+    }, openAt + spinMs);
+    window.setTimeout(function () {
+      if (header) header.classList.add("shown");
+      if (gate.parentNode) gate.parentNode.removeChild(gate);
+      if (ring.parentNode) ring.parentNode.removeChild(ring);
+    }, 4600);
   }
   // Up button: appears once the splash scrolls away.
   var up = document.getElementById("up");
