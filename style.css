@@ -627,19 +627,10 @@ button.request { font: inherit; }
 #grove-ring.ouro-out { animation: ouro-fade 0.45s ease forwards; }
 @keyframes ouro-fade { to { opacity: 0; } }
 .ouro-wheel { position: absolute; inset: 0; }
-.ouro-wheel.ouro-spin { animation: ouro-turn 1.7s linear forwards; }
-.ouro-wheel.ouro-spin .ouro-face { animation: ouro-hold 1.7s linear forwards; }
+.ouro-wheel.ouro-spin { animation: ouro-turn 4.2s linear forwards; }
+.ouro-wheel.ouro-spin .ouro-face { animation: ouro-hold 4.2s linear forwards; }
 @keyframes ouro-turn { to { transform: rotate(-360deg); } }
 @keyframes ouro-hold { to { transform: rotate(360deg); } }
-.ouro-stroke {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  border-radius: 50%;
-  background: conic-gradient(from -8deg, transparent 0 16deg, #E8A0B4 16deg 360deg);
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px));
-  mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px));
-}
 .ouro-seat { position: absolute; left: 0; top: 0; }
 .ouro-face { transform-origin: center center; }
 #grove-ring .sigil {

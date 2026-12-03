@@ -123,9 +123,6 @@
     ring.setAttribute("aria-hidden", "true");
     var wheel = document.createElement("div");
     wheel.className = "ouro-wheel";
-    var stroke = document.createElement("div");
-    stroke.className = "ouro-stroke";
-    wheel.appendChild(stroke);
     var seats = [];
     for (var k = 0; k < list.length; k++) {
       var seat = document.createElement("div");
@@ -148,19 +145,12 @@
       var node = seats[s].querySelector(".sigil");
       if (node) node.style.fontSize = (s === 0 ? px + 6 : px) + "px";
     }
-    stroke.style.width = (radius * 2) + "px";
-    stroke.style.height = (radius * 2) + "px";
-    stroke.style.marginLeft = (-radius) + "px";
-    stroke.style.marginTop = (-radius) + "px";
-
     function place() {
       var cx = window.innerWidth / 2;
       var cy = window.innerHeight / 2;
       var n = seats.length;
-      var edge = 0.42;
-      var sweep = Math.PI * 2 - edge * 2;
       for (var i = 0; i < n; i++) {
-        var ang = i === 0 ? 0 : edge + ((i - 1) / Math.max(1, n - 1)) * sweep;
+        var ang = (i / n) * Math.PI * 2;
         var el = seats[i];
         var x = Math.sin(ang) * radius;
         var y = -Math.cos(ang) * radius;
@@ -177,7 +167,7 @@
     document.body.appendChild(gate);
 
     var openAt = 560;
-    var spinMs = 1700;
+    var spinMs = 4200;
     window.setTimeout(function () {
       if (gate.parentNode) gate.parentNode.removeChild(gate);
       wheel.classList.add("ouro-spin");
@@ -193,7 +183,7 @@
       if (header) header.classList.add("shown");
       if (gate.parentNode) gate.parentNode.removeChild(gate);
       if (ring.parentNode) ring.parentNode.removeChild(ring);
-    }, 4600);
+    }, 6500);
   }
   // Up button: appears once the splash scrolls away.
   var up = document.getElementById("up");
