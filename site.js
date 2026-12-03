@@ -32,8 +32,12 @@
   var indexBar = document.querySelector(".index");
   var track = document.querySelector(".index-track") || indexBar;
   var links = Array.prototype.slice.call(document.querySelectorAll(".index a"));
-  var byId = {};
-  links.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+  var byLayer = {};
+  links.forEach(function (a) {
+    var layer = a.getAttribute("data-layer");
+    if (!layer || layer === "request" || byLayer[layer]) return;
+    byLayer[layer] = a;
+  });
   var lamp = null;
   if (track) {
     lamp = document.createElement("span");
@@ -67,12 +71,29 @@
     if (a) a.classList.add("active");
     placeLamp(a);
   }
+  var inView = [];
+  function pickLayer() {
+    var mid = window.innerHeight * 0.42;
+    var hold = [];
+    inView.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top <= mid && r.bottom >= mid) hold.push(el);
+    });
+    if (!hold.length) return null;
+    hold.sort(function (a, b) {
+      return a.getBoundingClientRect().height - b.getBoundingClientRect().height;
+    });
+    return byLayer[hold[0].id] || null;
+  }
   var nav = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
-      if (e.isIntersecting) setActive(byId[e.target.id]);
+      var i = inView.indexOf(e.target);
+      if (e.isIntersecting && i < 0) inView.push(e.target);
+      else if (!e.isIntersecting && i >= 0) inView.splice(i, 1);
     });
-  }, { rootMargin: "-40% 0px -50% 0px" });
-  document.querySelectorAll("main .chapter").forEach(function (s) { nav.observe(s); });
+    setActive(pickLayer());
+  }, { rootMargin: "-30% 0px -40% 0px" });
+  document.querySelectorAll("main .chapter, #book, #top").forEach(function (s) { nav.observe(s); });
   window.addEventListener("resize", function () {
     var on = document.querySelector(".index a.active");
     placeLamp(on);

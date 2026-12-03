@@ -598,32 +598,65 @@ button.request { font: inherit; }
 }
 .grove-open .hero-sigil span {
   opacity: 0;
-  transform: scaleX(0.15);
-  transform-origin: center;
-  animation: grove-line 0.42s ease forwards;
+  animation-duration: 0.85s;
+  animation-timing-function: cubic-bezier(0.16, 0.84, 0.24, 1);
+  animation-fill-mode: forwards;
 }
-.grove-open .hero-sigil span:nth-child(3) { animation-delay: 0.05s; }
-.grove-open .hero-sigil span:nth-child(2),
-.grove-open .hero-sigil span:nth-child(4) { animation-delay: 0.32s; }
-.grove-open .hero-sigil span:nth-child(1),
-.grove-open .hero-sigil span:nth-child(5) { animation-delay: 0.58s; }
+.grove-open .hero-sigil span:nth-child(3) {
+  transform: scaleX(0);
+  transform-origin: center;
+  animation-name: grove-bar;
+  animation-delay: 0.2s;
+}
+.grove-open .hero-sigil span:nth-child(2) {
+  transform: translateX(-2.2rem);
+  animation-name: grove-side;
+  animation-delay: 1.15s;
+}
+.grove-open .hero-sigil span:nth-child(4) {
+  transform: translateX(2.2rem);
+  animation-name: grove-side;
+  animation-delay: 1.15s;
+}
+.grove-open .hero-sigil span:nth-child(1) {
+  transform: translateY(-1.1rem);
+  animation-name: grove-side;
+  animation-delay: 1.9s;
+}
+.grove-open .hero-sigil span:nth-child(5) {
+  transform: translateY(1.1rem);
+  animation-name: grove-side;
+  animation-delay: 1.9s;
+}
+.grove-open .hero-sigil {
+  animation: grove-glow 1.1s ease 2.7s both;
+}
 .grove-open .hero-title,
 .grove-open .hero-sub,
 .grove-open > :not(.hero-sigil):not(.hero-title):not(.hero-sub) {
   opacity: 0;
-  animation: grove-in 0.5s ease forwards;
+  animation: grove-in 0.7s ease forwards;
 }
-.grove-open .hero-title { animation-delay: 1.05s; }
-.grove-open .hero-sub { animation-delay: 1.35s; }
-.grove-open > :not(.hero-sigil):not(.hero-title):not(.hero-sub) { animation-delay: 1.7s; }
-@keyframes grove-line {
+.grove-open .hero-title { animation-delay: 3.5s; }
+.grove-open .hero-sub { animation-delay: 4.15s; }
+.grove-open > :not(.hero-sigil):not(.hero-title):not(.hero-sub) { animation-delay: 4.8s; }
+@keyframes grove-bar {
+  to { opacity: 1; transform: scaleX(1); }
+}
+@keyframes grove-side {
   to { opacity: 1; transform: none; }
 }
+@keyframes grove-glow {
+  0% { text-shadow: 0 0 0 transparent; }
+  45% { text-shadow: 0 0 28px var(--lilac); }
+  100% { text-shadow: 0 0 10px rgba(212, 180, 232, 0.35); }
+}
 @keyframes grove-in {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .grove-open .hero-sigil,
   .grove-open .hero-sigil span,
   .grove-open .hero-title,
   .grove-open .hero-sub,
