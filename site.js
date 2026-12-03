@@ -158,8 +158,8 @@
         node.style.fontSize = px + "px";
       }
     }
-    // Grove is the mark at the top of the circle, and that top is the
-    // splash sigil. A full turn brings it back to the same pixels.
+    // Grove ends on the splash sigil. It only travels halfway there,
+    // at the same pace as the old full turn.
     function heroCenter() {
       if (!hero) return null;
       var hr = hero.getBoundingClientRect();
@@ -196,6 +196,9 @@
         place();
       }
     }
+    wheel.style.transform = "rotate(180deg)";
+    var faces = wheel.querySelectorAll(".ouro-face");
+    for (var f = 0; f < faces.length; f++) faces[f].style.transform = "rotate(-180deg)";
 
     var gate = document.createElement("div");
     gate.id = "grove-gate";
@@ -204,7 +207,7 @@
     document.body.appendChild(gate);
 
     var openAt = 560;
-    var spinMs = 4200;
+    var spinMs = 2100;
     window.setTimeout(function () {
       if (gate.parentNode) gate.parentNode.removeChild(gate);
       wheel.classList.add("ouro-spin");
@@ -220,7 +223,7 @@
       if (header) header.classList.add("shown");
       if (gate.parentNode) gate.parentNode.removeChild(gate);
       if (ring.parentNode) ring.parentNode.removeChild(ring);
-    }, 6500);
+    }, 4200);
   }
   // Up button: appears once the splash scrolls away.
   var up = document.getElementById("up");

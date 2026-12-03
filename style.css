@@ -100,18 +100,6 @@ pre { padding: 1rem; overflow-x: auto; border-left: 3px solid var(--violet); }
 }
 .hero-sigil { font-size: 1.6rem; margin: 0 0 0.5rem; overflow: hidden; }
 header.grove-play:not(.shown) > * { opacity: 0; }
-header.grove-play.shown .hero-sigil span {
-  animation: sigil-open 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-header.grove-play.shown .hero-sigil span:nth-child(1) { --d: 12px; animation-delay: 0.18s; }
-header.grove-play.shown .hero-sigil span:nth-child(2) { --d: 6px; animation-delay: 0.1s; }
-header.grove-play.shown .hero-sigil span:nth-child(3) { --d: 0px; animation-delay: 0s; }
-header.grove-play.shown .hero-sigil span:nth-child(4) { --d: -6px; animation-delay: 0.1s; }
-header.grove-play.shown .hero-sigil span:nth-child(5) { --d: -12px; animation-delay: 0.18s; }
-@keyframes sigil-open {
-  from { opacity: 0; transform: translateY(var(--d, 0px)); }
-  to { opacity: 1; transform: none; }
-}
 header.grove-play.shown > :not(.hero-sigil) {
   animation: splash-in 0.4s ease 0.22s both;
 }
@@ -627,10 +615,10 @@ button.request { font: inherit; }
 #grove-ring.ouro-out { animation: ouro-fade 0.45s ease forwards; }
 @keyframes ouro-fade { to { opacity: 0; } }
 .ouro-wheel { position: absolute; inset: 0; }
-.ouro-wheel.ouro-spin { animation: ouro-turn 4.2s linear forwards; }
-.ouro-wheel.ouro-spin .ouro-face { animation: ouro-hold 4.2s linear forwards; }
-@keyframes ouro-turn { to { transform: rotate(-360deg); } }
-@keyframes ouro-hold { to { transform: rotate(360deg); } }
+.ouro-wheel.ouro-spin { animation: ouro-turn 2.1s linear forwards; }
+.ouro-wheel.ouro-spin .ouro-face { animation: ouro-hold 2.1s linear forwards; }
+@keyframes ouro-turn { from { transform: rotate(180deg); } to { transform: rotate(0deg); } }
+@keyframes ouro-hold { from { transform: rotate(-180deg); } to { transform: rotate(0deg); } }
 .ouro-seat { position: absolute; left: 0; top: 0; }
 .ouro-face { transform-origin: center center; }
 #grove-ring .sigil {
@@ -677,7 +665,6 @@ button.request { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   #grove-gate, #grove-ring { display: none; }
   header.grove-play:not(.shown) > * { opacity: 1; }
-  header.grove-play.shown .hero-sigil span,
   header.grove-play.shown > :not(.hero-sigil) { animation: none; opacity: 1; transform: none; }
 }
 /* suite vessel pills — same house language as .pay; tint from --app */
