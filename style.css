@@ -600,22 +600,49 @@ button.request { font: inherit; }
   position: fixed;
   inset: 0;
   z-index: 40;
-  width: 100vw;
-  height: 100vh;
-  display: block;
   overflow: hidden;
   pointer-events: none;
+}
+.gate-half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
   background: #0B080B;
+  overflow: hidden;
 }
-html.grove-play:not(.grove-done) .splash > * { opacity: 0; }
-html.grove-done .splash > * { animation: grove-in 0.9s ease both; }
-@keyframes grove-in {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: none; }
+.gate-top {
+  top: 0;
+  border-bottom: 2px solid #E8A0B4;
+  box-shadow: 0 0 18px #E8A0B4;
+  animation: gate-up 0.95s cubic-bezier(0.77, 0, 0.18, 1) 0.38s forwards;
 }
+.gate-bottom {
+  bottom: 0;
+  border-top: 2px solid #E8A0B4;
+  box-shadow: 0 0 18px #E8A0B4;
+  animation: gate-down 0.95s cubic-bezier(0.77, 0, 0.18, 1) 0.38s forwards;
+}
+.gate-cut {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 4px;
+  margin-top: -2px;
+  background: #F0E4EE;
+  box-shadow: 0 0 16px #E8A0B4, 0 0 4px #fff;
+  transform: scaleX(0);
+  transform-origin: center;
+  z-index: 2;
+  animation: gate-cut 0.38s ease forwards, gate-cut-out 0.25s ease 0.55s forwards;
+}
+@keyframes gate-cut-out { to { opacity: 0; } }
+@keyframes gate-cut { to { transform: scaleX(1); } }
+@keyframes gate-up { to { transform: translateY(-101%); } }
+@keyframes gate-down { to { transform: translateY(101%); } }
 @media (prefers-reduced-motion: reduce) {
   #grove-gate { display: none; }
-  html.grove-play .splash > * { opacity: 1; animation: none; }
 }
 /* suite vessel pills — same house language as .pay; tint from --app */
 .dl {

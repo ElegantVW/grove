@@ -100,96 +100,14 @@
   if (document.querySelector("header.grove-open") && !reduceMotion) tearOpen();
 
   function tearOpen() {
-    var canvas = document.createElement("canvas");
-    canvas.id = "grove-gate";
-    canvas.setAttribute("aria-hidden", "true");
-    var gl = canvas.getContext("webgl", { alpha: false, antialias: false });
-    if (!gl) return;
-    var vsSrc = "attribute vec2 aPos;void main(){gl_Position=vec4(aPos,0.0,1.0);}";
-    var fsSrc = [
-      "precision mediump float;",
-      "uniform vec2 uRes;uniform float uTime;uniform float uP;",
-      "float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}",
-      "float seg(vec2 p,vec2 a,vec2 b){vec2 pa=p-a,ba=b-a;float h=clamp(dot(pa,ba)/dot(ba,ba),0.0,1.0);return length(pa-ba*h);}",
-      "void main(){",
-      "vec2 uv=(gl_FragCoord.xy-0.5*uRes)/min(uRes.x,uRes.y);",
-      "float bar=smoothstep(0.08,0.30,uP);",
-      "float arms=smoothstep(0.32,0.62,uP);",
-      "float bloom=smoothstep(0.72,0.98,uP);",
-      "float d=seg(uv,vec2(-0.72*bar,0.0),vec2(0.72*bar,0.0));",
-      "d=min(d,seg(uv,vec2(0.0,-0.34*arms),vec2(0.0,0.34*arms)));",
-      "float reach=0.62*arms;",
-      "d=min(d,seg(uv,vec2(0.0),vec2(-reach,reach*0.78)));",
-      "d=min(d,seg(uv,vec2(0.0),vec2(reach,reach*0.78)));",
-      "d=min(d,seg(uv,vec2(0.0),vec2(-reach,-reach*0.78)));",
-      "d=min(d,seg(uv,vec2(0.0),vec2(reach,-reach*0.78)));",
-      "float glow=exp(-d*mix(70.0,6.0,bloom))*mix(1.6,7.5,bloom);",
-      "vec2 cell=floor(gl_FragCoord.xy/2.5);",
-      "float h=hash(cell);",
-      "float star=step(0.988,h)*(0.35+0.65*sin(uTime*1.7+h*30.0));",
-      "vec3 night=vec3(0.043,0.031,0.043);",
-      "vec3 light=mix(vec3(0.910,0.627,0.706),vec3(0.831,0.706,0.910),0.62);",
-      "vec3 col=night+vec3(star);",
-      "col+=light*glow;",
-      "col=mix(col,vec3(0.97,0.93,0.98),clamp(bloom*glow*0.55,0.0,1.0));",
-      "gl_FragColor=vec4(col,1.0);",
-      "}"
-    ].join("");
-    function shader(type, src) {
-      var s = gl.createShader(type);
-      gl.shaderSource(s, src);
-      gl.compileShader(s);
-      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) return null;
-      return s;
-    }
-    var vs = shader(gl.VERTEX_SHADER, vsSrc);
-    var fs = shader(gl.FRAGMENT_SHADER, fsSrc);
-    if (!vs || !fs) return;
-    var prog = gl.createProgram();
-    gl.attachShader(prog, vs);
-    gl.attachShader(prog, fs);
-    gl.bindAttribLocation(prog, 0, "aPos");
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
-    var buf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    var uRes = gl.getUniformLocation(prog, "uRes");
-    var uTime = gl.getUniformLocation(prog, "uTime");
-    var uP = gl.getUniformLocation(prog, "uP");
-    function size() {
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.floor(window.innerWidth * dpr);
-      canvas.height = Math.floor(window.innerHeight * dpr);
-      gl.viewport(0, 0, canvas.width, canvas.height);
-    }
-    size();
-    window.addEventListener("resize", size);
-    document.body.appendChild(canvas);
-    document.documentElement.classList.add("grove-play");
-    var t0 = performance.now();
-    var dur = 5200;
-    function frame(now) {
-      var t = now - t0;
-      var p = Math.min(1, t / dur);
-      gl.useProgram(prog);
-      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-      gl.enableVertexAttribArray(0);
-      gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-      gl.uniform2f(uRes, canvas.width, canvas.height);
-      gl.uniform1f(uTime, t / 1000);
-      gl.uniform1f(uP, p);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-      if (p > 0.86) canvas.style.opacity = String(1 - (p - 0.86) / 0.14);
-      if (p < 1) requestAnimationFrame(frame);
-      else finish();
-    }
-    function finish() {
-      window.removeEventListener("resize", size);
-      document.documentElement.classList.add("grove-done");
-      if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
-    }
-    requestAnimationFrame(frame);
+    var gate = document.createElement("div");
+    gate.id = "grove-gate";
+    gate.setAttribute("aria-hidden", "true");
+    gate.innerHTML = '<div class="gate-half gate-top"></div><div class="gate-cut"></div><div class="gate-half gate-bottom"></div>';
+    document.body.appendChild(gate);
+    window.setTimeout(function () {
+      if (gate.parentNode) gate.parentNode.removeChild(gate);
+    }, 1700);
   }
   // Up button: appears once the splash scrolls away.
   var up = document.getElementById("up");
