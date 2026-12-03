@@ -417,13 +417,16 @@ html.fx .chapter.risen { opacity: 1; transform: none; }
   color: var(--app, var(--parchment));
   text-shadow: 0 0 14px var(--app, transparent);
   font-size: 1rem;
-  line-height: 1.3;
-  text-align: center;
+  line-height: 1.15;
+  text-align: left;
+  width: max-content;
   margin: 1rem auto;
   padding: 0;
   background: none;
   border: none;
+  white-space: pre;
 }
+.sigil span { display: block; white-space: pre; }
 .tile .sigil { font-size: 0.8rem; }
 figure { margin: 1.6rem 0; }
 figcaption { color: var(--dusk); font-size: 0.9rem; }
@@ -587,10 +590,48 @@ button.request { font: inherit; }
 #hire .request { width: 100%; max-width: 22rem; text-align: center; }
 .request-chip {
   position: fixed;
-  right: 1.1rem;
-  bottom: 1.1rem;
+  left: max(1.1rem, env(safe-area-inset-left, 0px));
+  right: auto;
+  bottom: max(1.1rem, env(safe-area-inset-bottom, 0px));
   z-index: 40;
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+.grove-open .hero-sigil span {
+  opacity: 0;
+  transform: scaleX(0.15);
+  transform-origin: center;
+  animation: grove-line 0.42s ease forwards;
+}
+.grove-open .hero-sigil span:nth-child(3) { animation-delay: 0.05s; }
+.grove-open .hero-sigil span:nth-child(2),
+.grove-open .hero-sigil span:nth-child(4) { animation-delay: 0.32s; }
+.grove-open .hero-sigil span:nth-child(1),
+.grove-open .hero-sigil span:nth-child(5) { animation-delay: 0.58s; }
+.grove-open .hero-title,
+.grove-open .hero-sub,
+.grove-open > :not(.hero-sigil):not(.hero-title):not(.hero-sub) {
+  opacity: 0;
+  animation: grove-in 0.5s ease forwards;
+}
+.grove-open .hero-title { animation-delay: 1.05s; }
+.grove-open .hero-sub { animation-delay: 1.35s; }
+.grove-open > :not(.hero-sigil):not(.hero-title):not(.hero-sub) { animation-delay: 1.7s; }
+@keyframes grove-line {
+  to { opacity: 1; transform: none; }
+}
+@keyframes grove-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .grove-open .hero-sigil span,
+  .grove-open .hero-title,
+  .grove-open .hero-sub,
+  .grove-open > :not(.hero-sigil) {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
 }
 /* suite vessel pills — same house language as .pay; tint from --app */
 .dl {
