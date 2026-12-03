@@ -596,76 +596,25 @@ button.request { font: inherit; }
   z-index: 40;
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
 }
-.opening {
+#grove-gate {
   position: fixed;
   inset: 0;
-  z-index: 30;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  z-index: 40;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  overflow: hidden;
   pointer-events: none;
-  background: radial-gradient(ellipse at center, rgba(26, 18, 24, 0.2), rgba(11, 8, 11, 0.82) 70%);
-}
-.opening-mark {
-  font-size: clamp(2rem, 7vw, 4.2rem);
-  line-height: 1.05;
-  color: var(--parchment);
-  text-shadow: 0 0 24px rgba(212, 180, 232, 0.0);
-  animation: grove-lock 0.8s ease 3.4s forwards;
-}
-.opening-mark span {
-  opacity: 0;
-  animation-duration: 0.9s;
-  animation-timing-function: cubic-bezier(0.16, 0.8, 0.2, 1);
-  animation-fill-mode: forwards;
-}
-.opening-mark span:nth-child(3) {
-  transform: scaleX(0);
-  transform-origin: center;
-  animation-name: grove-bar;
-  animation-delay: 0.25s;
-}
-.opening-mark span:nth-child(2) {
-  transform: translateX(-18vw);
-  animation-name: grove-side;
-  animation-delay: 1.25s;
-}
-.opening-mark span:nth-child(4) {
-  transform: translateX(18vw);
-  animation-name: grove-side;
-  animation-delay: 1.25s;
-}
-.opening-mark span:nth-child(1) {
-  transform: translateY(-12vh) scale(1.15);
-  animation-name: grove-side;
-  animation-delay: 2.15s;
-}
-.opening-mark span:nth-child(5) {
-  transform: translateY(12vh) scale(1.15);
-  animation-name: grove-side;
-  animation-delay: 2.15s;
-}
-.opening-leave {
-  animation: opening-out 0.75s ease forwards;
+  background: #0B080B;
 }
 html.grove-play:not(.grove-done) .splash > * { opacity: 0; }
-html.grove-done .splash > * { animation: grove-in 0.8s ease both; }
-@keyframes grove-bar { to { opacity: 1; transform: scaleX(1); } }
-@keyframes grove-side { to { opacity: 1; transform: none; } }
-@keyframes grove-lock {
-  0% { text-shadow: 0 0 0 transparent; transform: scale(1); }
-  40% { text-shadow: 0 0 36px var(--lilac); transform: scale(1.06); }
-  100% { text-shadow: 0 0 18px rgba(212, 180, 232, 0.45); transform: scale(1); }
-}
-@keyframes opening-out {
-  to { opacity: 0; transform: scale(0.92); }
-}
+html.grove-done .splash > * { animation: grove-in 0.9s ease both; }
 @keyframes grove-in {
-  from { opacity: 0; transform: translateY(16px); }
+  from { opacity: 0; transform: translateY(18px); }
   to { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .opening { display: none; }
+  #grove-gate { display: none; }
   html.grove-play .splash > * { opacity: 1; animation: none; }
 }
 /* suite vessel pills — same house language as .pay; tint from --app */
