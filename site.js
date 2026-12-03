@@ -123,15 +123,20 @@
     ring.setAttribute("aria-hidden", "true");
     var wheel = document.createElement("div");
     wheel.className = "ouro-wheel";
+    var hero = header ? header.querySelector(".hero-sigil") : null;
     var seats = [];
     for (var k = 0; k < list.length; k++) {
       var seat = document.createElement("div");
       seat.className = "ouro-seat" + (k === 0 ? " is-head" : "");
-      var color = list[k].tile.style.getPropertyValue("--app");
-      if (color) seat.style.setProperty("--app", color.trim());
       var face = document.createElement("div");
       face.className = "ouro-face";
-      face.appendChild(list[k].sig.cloneNode(true));
+      if (k === 0 && hero) {
+        face.appendChild(hero.cloneNode(true));
+      } else {
+        var color = list[k].tile.style.getPropertyValue("--app");
+        if (color) seat.style.setProperty("--app", color.trim());
+        face.appendChild(list[k].sig.cloneNode(true));
+      }
       seat.appendChild(face);
       wheel.appendChild(seat);
       seats.push(seat);
@@ -143,22 +148,54 @@
     var px = radius < 190 ? 11 : radius < 280 ? 14 : 16;
     for (var s = 0; s < seats.length; s++) {
       var node = seats[s].querySelector(".sigil");
-      if (node) node.style.fontSize = (s === 0 ? px + 6 : px) + "px";
+      if (!node) continue;
+      if (s === 0 && hero) {
+        var hs = window.getComputedStyle(hero);
+        node.style.fontSize = hs.fontSize;
+        node.style.lineHeight = hs.lineHeight;
+        node.style.color = hs.color;
+      } else {
+        node.style.fontSize = px + "px";
+      }
     }
+    // Grove is the mark at the top of the circle, and that top is the
+    // splash sigil. A full turn brings it back to the same pixels.
+    function heroCenter() {
+      if (!hero) return null;
+      var hr = hero.getBoundingClientRect();
+      if (!hr.width && !hr.height) return null;
+      return { x: hr.left + hr.width / 2, y: hr.top + hr.height / 2 };
+    }
+    var anchor = heroCenter();
     function place() {
-      var cx = window.innerWidth / 2;
-      var cy = window.innerHeight / 2;
       var n = seats.length;
+      var hx = anchor ? anchor.x : window.innerWidth / 2;
+      var hy = anchor ? anchor.y : window.innerHeight / 2 - radius;
+      var fit = Math.floor((window.innerHeight - hy - 36) / 2);
+      var rad = fit > 80 ? Math.min(radius, fit) : radius;
+      var cx = hx;
+      var cy = hy + rad;
+      wheel.style.transformOrigin = cx + "px " + cy + "px";
       for (var i = 0; i < n; i++) {
         var ang = (i / n) * Math.PI * 2;
         var el = seats[i];
-        var x = Math.sin(ang) * radius;
-        var y = -Math.cos(ang) * radius;
+        var x = Math.sin(ang) * rad;
+        var y = -Math.cos(ang) * rad;
         el.style.left = (cx + x - el.offsetWidth / 2) + "px";
         el.style.top = (cy + y - el.offsetHeight / 2) + "px";
       }
     }
     place();
+    if (anchor && seats[0]) {
+      var sig = seats[0].querySelector(".sigil");
+      var sr = sig.getBoundingClientRect();
+      var again = heroCenter();
+      if (again) {
+        anchor.x += again.x - (sr.left + sr.width / 2);
+        anchor.y += again.y - (sr.top + sr.height / 2);
+        place();
+      }
+    }
 
     var gate = document.createElement("div");
     gate.id = "grove-gate";

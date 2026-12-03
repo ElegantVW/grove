@@ -642,6 +642,11 @@ button.request { font: inherit; }
   line-height: 1.05;
   text-shadow: none;
 }
+#grove-ring .is-head .sigil {
+  line-height: 1.15;
+  font-size: 1.6rem;
+  text-shadow: 0 0 14px transparent;
+}
 #grove-gate {
   position: fixed;
   inset: 0;
