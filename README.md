@@ -15,6 +15,7 @@ Opens at the splash, drops you at the fire, climb by scrolling up.
 * 🐾 [Menagerie](https://github.com/ElegantVW/menagerie) — local mouths, one GPU tenant
 * 🔎 [Magpie](https://github.com/ElegantVW/magpie) — sourced manuals
 * 🎵 [Siren](https://github.com/ElegantVW/siren) — plays your music
+* 🚪 [Knock](https://github.com/ElegantVW/po33-loader) — loads a PO-33
 * ✉️ [Goblin](https://github.com/ElegantVW/goblin) — private mail
 * 🏮 [Fairy Lantern](https://github.com/ElegantVW/fairy-lantern) — Game Boy Advance
 * 🏔️ [Mourama](https://github.com/ElegantVW/mourama) — hillfort game
