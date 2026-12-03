@@ -596,10 +596,29 @@ button.request { font: inherit; }
   z-index: 40;
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
 }
+#grove-ring {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  overflow: hidden;
+  pointer-events: none;
+  background: #0B080B;
+}
+.ouro-wheel { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+.ouro-wheel.ouro-spin { animation: ouro-turn 1.6s cubic-bezier(0.45, 0.02, 0.2, 1) forwards; }
+@keyframes ouro-turn { to { transform: rotate(-360deg); } }
+.ouro-seat { position: absolute; left: 0; top: 0; }
+#grove-ring .sigil {
+  margin: 0;
+  overflow: hidden;
+  font-size: 0.62rem;
+  line-height: 1.05;
+  text-shadow: none;
+}
 #grove-gate {
   position: fixed;
   inset: 0;
-  z-index: 40;
+  z-index: 50;
   overflow: hidden;
   pointer-events: none;
 }
@@ -608,41 +627,24 @@ button.request { font: inherit; }
   left: 0;
   right: 0;
   height: 50%;
-  background: #0B080B;
+  background: #E8A0B4;
   overflow: hidden;
 }
 .gate-top {
   top: 0;
-  border-bottom: 2px solid #E8A0B4;
-  box-shadow: 0 0 18px #E8A0B4;
-  animation: gate-up 0.95s cubic-bezier(0.77, 0, 0.18, 1) 0.38s forwards;
+  border-bottom: 3px solid #F0E4EE;
+  animation: gate-up 0.42s cubic-bezier(0.7, 0, 0.2, 1) forwards;
 }
 .gate-bottom {
   bottom: 0;
-  border-top: 2px solid #E8A0B4;
-  box-shadow: 0 0 18px #E8A0B4;
-  animation: gate-down 0.95s cubic-bezier(0.77, 0, 0.18, 1) 0.38s forwards;
+  border-top: 3px solid #F0E4EE;
+  animation: gate-down 0.42s cubic-bezier(0.7, 0, 0.2, 1) forwards;
 }
-.gate-cut {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: 4px;
-  margin-top: -2px;
-  background: #F0E4EE;
-  box-shadow: 0 0 16px #E8A0B4, 0 0 4px #fff;
-  transform: scaleX(0);
-  transform-origin: center;
-  z-index: 2;
-  animation: gate-cut 0.38s ease forwards, gate-cut-out 0.25s ease 0.55s forwards;
-}
-@keyframes gate-cut-out { to { opacity: 0; } }
-@keyframes gate-cut { to { transform: scaleX(1); } }
+.gate-cut { display: none; }
 @keyframes gate-up { to { transform: translateY(-101%); } }
 @keyframes gate-down { to { transform: translateY(101%); } }
 @media (prefers-reduced-motion: reduce) {
-  #grove-gate { display: none; }
+  #grove-gate, #grove-ring { display: none; }
 }
 /* suite vessel pills — same house language as .pay; tint from --app */
 .dl {

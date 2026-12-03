@@ -100,6 +100,47 @@
   if (document.querySelector("header.grove-open") && !reduceMotion) tearOpen();
 
   function tearOpen() {
+    var tiles = document.querySelectorAll("#shelf .tile");
+    var list = [];
+    for (var i = 0; i < tiles.length; i++) {
+      var sig = tiles[i].querySelector(".sigil");
+      if (sig) list.push({ sig: sig, tile: tiles[i] });
+    }
+    for (var g = 0; g < list.length; g++) {
+      if (list[g].tile.getAttribute("href") === "#grove") {
+        list.unshift(list.splice(g, 1)[0]);
+        break;
+      }
+    }
+    var ring = document.createElement("div");
+    ring.id = "grove-ring";
+    ring.setAttribute("aria-hidden", "true");
+    var wheel = document.createElement("div");
+    wheel.className = "ouro-wheel";
+    var count = list.length || 1;
+    for (var k = 0; k < list.length; k++) {
+      var ang = (k / count) * 360;
+      var seat = document.createElement("div");
+      seat.className = "ouro-seat";
+      seat.style.transform = "rotate(" + ang + "deg) translateY(-32vh)";
+      var face = document.createElement("div");
+      face.style.transform = "rotate(" + (-ang) + "deg)";
+      var mark = list[k].sig.cloneNode(true);
+      var color = list[k].tile.style.getPropertyValue("--app");
+      if (color) mark.style.color = color;
+      face.appendChild(mark);
+      seat.appendChild(face);
+      wheel.appendChild(seat);
+    }
+    ring.appendChild(wheel);
+    document.body.appendChild(ring);
+    requestAnimationFrame(function () { wheel.classList.add("ouro-spin"); });
+    window.setTimeout(function () {
+      openDoor();
+      if (ring.parentNode) ring.parentNode.removeChild(ring);
+    }, 1800);
+  }
+  function openDoor() {
     var gate = document.createElement("div");
     gate.id = "grove-gate";
     gate.setAttribute("aria-hidden", "true");
@@ -107,7 +148,7 @@
     document.body.appendChild(gate);
     window.setTimeout(function () {
       if (gate.parentNode) gate.parentNode.removeChild(gate);
-    }, 1700);
+    }, 700);
   }
   // Up button: appears once the splash scrolls away.
   var up = document.getElementById("up");
