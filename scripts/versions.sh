@@ -10,7 +10,12 @@ check() { # repo expected_tag
   if [ "$live" = "$2" ]; then echo "ok      $1 $live"; else echo "STALE   $1 page=$2 live=$live"; fi
   grep -q "$1/releases/tag/$2" "$PAGE" || echo "MISSING $1 button $2 not in index.html"
 }
-check kindling v0.0.3
+# Kindling card points at the repo. The last tag is still v0.0.3 and is behind main.
+if grep -q 'href="https://github.com/ElegantVW/kindling"' "$PAGE"; then
+  echo "ok      kindling repo (release tag v0.0.3 is behind main)"
+else
+  echo "MISSING kindling repo link"
+fi
 check bulwark v0.9.9
 check pixie v1.1.2
 check magpie v0.1.0

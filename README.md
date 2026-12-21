@@ -9,7 +9,7 @@ Opens at the splash, drops you at the fire, climb by scrolling up.
 
 ## Shelf
 
-* 🔥 [Kindling](https://github.com/ElegantVW/kindling) — first light
+* 🔥 [Kindling](https://github.com/ElegantVW/kindling) — first light. Eight programs, plus the hearth. Every core the machine reports.
 * 🛡️ [Bulwark](https://github.com/ElegantVW/bulwark) — lock and guard
 * ✨ [Pixie](https://github.com/ElegantVW/pixie) — the helper; covers WhatsApp when you step away
 * 🐾 [Menagerie](https://github.com/ElegantVW/menagerie) — local mouths, one GPU tenant
